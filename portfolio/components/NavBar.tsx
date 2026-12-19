@@ -1,107 +1,74 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import CardNav, { CardNavItem } from "./ui/CardNav";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 
 const links = [
-  { name: "Home", href: "#home" },
-  { name: "Experience", href: "#experience" },
-  { name: "Projects", href: "#projects" },
-  { name: "Tech Stack", href: "#tech-stack" },
-  { name: "Education", href: "#education" },
-];
-
-const navItems: CardNavItem[] = [
-  {
-    label: "Navigate",
-    bgColor: "rgba(22,22,23,0.96)",
-    textColor: "#f5f3ef",
-    links: [{ label: "Home", href: "#home", ariaLabel: "Navigate to Home section" }],
-  },
-  {
-    label: "Work",
-    bgColor: "rgba(18,18,20,0.98)",
-    textColor: "#f5f3ef",
-    links: [
-      { label: "Experience", href: "#experience", ariaLabel: "Navigate to Experience section" },
-      { label: "Projects", href: "#projects", ariaLabel: "Navigate to Projects section" },
-      { label: "Tech Stack", href: "#tech-stack", ariaLabel: "Navigate to Tech Stack section" },
-    ],
-  },
-  {
-    label: "Profile",
-    bgColor: "rgba(28,28,30,0.98)",
-    textColor: "#f5f3ef",
-    links: [
-      { label: "Education", href: "#education", ariaLabel: "Navigate to Education section" },
-      { label: "Contact", href: "#contact", ariaLabel: "Navigate to Contact section" },
-    ],
-  },
+  ["home", "Home"],
+  ["projects", "Projects"],
+  ["experience", "Experience"],
+  ["tech-stack", "Skills"],
+  ["education", "Education"],
+  ["contact", "Contact"],
 ];
 
 export default function NavBar() {
-  const [active, setActive] = useState("Home");
+  const [active, setActive] = useState("home");
+  const [open, setOpen] = useState(false);
+  const [raised, setRaised] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const sections = links.map((link) => link.href.substring(1));
-      let currentSection = "Home";
-      for (const section of sections) {
-        const element = document.getElementById(section);
-        if (element) {
-          const rect = element.getBoundingClientRect();
-          if (rect.top <= 150 && rect.bottom >= 150) {
-            currentSection =
-              links.find((l) => l.href.substring(1) === section)?.name || "Home";
-          }
-        }
-      }
-      setActive(currentSection);
+    const sections = Array.from(document.querySelectorAll("main section[id]"));
+    function update() {
+      setRaised(window.scrollY > 32);
+      const last = sections.filter(node => node.getBoundingClientRect().top <= 130).pop();
+      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 3;
+      setActive(atEnd ? "contact" : last?.id || "home");
+    }
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
     };
-
-    window.addEventListener("scroll", handleScroll);
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const navigateTo = (href: string, name?: string) => {
-    if (name) setActive(name);
-    const targetId = href.replace("#", "");
-    const elem = document.getElementById(targetId);
-    if (elem) {
-      window.scrollTo({
-        top: elem.offsetTop,
-        behavior: "smooth",
-      });
-    }
-  };
-
-  const handleLinkClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    href: string
-  ) => {
-    e.preventDefault();
-    const link = links.find((l) => l.href === href);
-    navigateTo(href, link?.name);
-  };
-
-  const handleCtaClick = () => {
-    navigateTo("#home", "Home");
-  };
-
   return (
-    <CardNav
-      logoText="Alen Sony"
-      items={navItems}
-      baseColor="#0a0a0a"
-      menuColor="#ffffff"
-      buttonBgColor="#ffffff"
-      buttonTextColor="#000000"
-      ctaLabel={active}
-      onCtaClick={handleCtaClick}
-      onLinkClick={handleLinkClick}
-      activeLink={active}
-      ease="power3.out"
-    />
+    <header className="masthead" data-raised={raised || open}
+      onKeyDown={event => {
+        if (event.key === "Escape" && open) {
+          setOpen(false);
+          toggle.current?.focus();
+        }
+      }}
+      onBlur={event => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}>
+      <div className="wrap navbar">
+        <a href="#home" className="brand" onClick={() => setOpen(false)}>
+          <Image src="/cat.svg" alt="" width={42} height={36} />Alen Sony
+        </a>
+        <button type="button" className="menu-toggle" aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open} aria-controls="navigation" ref={toggle} onClick={() => setOpen(!open)}>
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">
+            <path d={open ? "M4 6l2-2 6 6 6-6 2 2-6 6 6 6-2 2-6-6-6 6-2-2 6-6z" : "M2 4h20v3H2zm0 7h20v3H2zm0 7h20v3H2z"}/>
+          </svg>
+        </button>
+        <nav id="navigation" aria-label="Main" data-open={open}>
+          {links.map(([id, label]) => (
+            <a key={id} href={"#" + id} aria-current={active === id ? "location" : undefined}
+              onClick={() => setOpen(false)}>
+              {id === "contact" && <svg aria-hidden="true" viewBox="0 0 20 16" width="19" fill="currentColor">
+                <path fillRule="evenodd" d="M0 1h20v14H0zM2 3h16v10H2z"/>
+                <path d="M2 3h3v2H2zm3 2h3v2H5zm3 2h4v2H8zm4-2h3v2h-3zm3-2h3v2h-3z"/>
+              </svg>}
+              {label}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </header>
   );
 }

@@ -348,12 +348,13 @@ export default function ActivityTerrain({
   });
 
   const cellsRef = useRef(cells);
-  cellsRef.current = cells;
-
-  if (sim.current.bumps.length !== cells.length) {
-    sim.current.bumps = new Float64Array(cells.length);
-    sim.current.bumpSpeeds = new Float64Array(cells.length);
-  }
+  useEffect(() => {
+    cellsRef.current = cells;
+    if (sim.current.bumps.length !== cells.length) {
+      sim.current.bumps = new Float64Array(cells.length);
+      sim.current.bumpSpeeds = new Float64Array(cells.length);
+    }
+  }, [cells]);
 
   // How tall each column stands right now: the rise travels as a wave out
   // from the origin, and each column overshoots a touch as it lands.
@@ -603,7 +604,7 @@ export default function ActivityTerrain({
   }, []);
 
   const tick = useCallback(
-    (now: number) => {
+    function animate(now: number) {
       const s = sim.current;
       s.raf = 0;
 
@@ -614,7 +615,7 @@ export default function ActivityTerrain({
       draw();
 
       if ((s.drag || energy > REST_EPSILON) && s.visible) {
-        s.raf = requestAnimationFrame(tick);
+        s.raf = requestAnimationFrame(animate);
       } else {
         s.last = 0;
       }

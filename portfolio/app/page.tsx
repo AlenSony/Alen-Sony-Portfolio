@@ -9,15 +9,15 @@ import ContactSection from "@/components/sections/ContactSection";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen flex-col bg-[#08080a]">
+    <>
       <HomeSection />
-      <LayeredTextSection />
-      <ActivitySection />
       <ProjectsSection />
       <ExperienceSection />
       <SkillsSection />
       <EducationSection />
+      <LayeredTextSection />
+      <ActivitySection />
       <ContactSection />
-    </div>
+    </>
   );
 }

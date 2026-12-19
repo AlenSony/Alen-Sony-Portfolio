@@ -3,7 +3,6 @@
 import { Fragment, useState } from "react";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { instrumentSerif } from "@/lib/fonts";
 import styles from "./ProjectsSection.module.css";
 
 const projects = [
@@ -11,8 +10,9 @@ const projects = [
     name: "Financial Advisor",
     title: "AI-Based Personalized Financial Advisor",
     category: "Major project",
-    description: "A multi-agent advisor that combines Python and machine learning with LLM reasoning to categorize expenses, detect anomalies, monitor markets, and guide investment decisions.",
+    description: "AI agents sort expenses and flag unusual spending. An investment simulator lets users explore how changes to their savings affect their goals.",
     tags: ["Flutter", "FastAPI", "LangGraph", "CrewAI"],
+    art: "/projects/advisor.png",
     paper: "#d8d2e3",
     snapshots: [
       { src: "/finadv1.png", caption: "Income and spending dashboard" },
@@ -26,6 +26,7 @@ const projects = [
     category: "Full stack",
     description: "A railway booking system with real-time seat selection, Razorpay payments, and downloadable PDF tickets.",
     tags: ["React", "Express.js", "Razorpay", "PDFKit"],
+    art: "/projects/railseat.png",
     paper: "#cedbe1",
     snapshots: [
       { src: "/train1.png", caption: "Booking homepage" },
@@ -40,6 +41,7 @@ const projects = [
     category: "Full stack",
     description: "A real-time medicine locator that maps local stock availability and uses spatial routing to help people find nearby pharmacies.",
     tags: ["Node.js", "MongoDB", "Maps API", "WebSockets"],
+    art: "/projects/pharma.png",
     paper: "#d2dbcc",
     snapshots: [],
   },
@@ -47,8 +49,9 @@ const projects = [
     name: "Novara",
     title: "Novara E-Commerce",
     category: "Full stack",
-    description: "A consumer technology storefront with JWT authentication, password hashing, and MongoDB integration.",
-    tags: ["Next.js", "JWT", "Bcrypt", "MongoDB"],
+    description: "An electronics shop with product search, shopping carts, and Razorpay checkout.",
+    tags: ["React", "Express", "MongoDB", "Razorpay"],
+    art: "/projects/novara.png",
     paper: "#d8cfc5",
     snapshots: [{ src: "/novara.png", caption: "Consumer tech storefront" }],
   },
@@ -58,6 +61,7 @@ const projects = [
     category: "Internship",
     description: "A platform connecting students and startups. My internship work focused on React component performance and frontend data access with Supabase.",
     tags: ["React", "Supabase", "TypeScript"],
+    art: "/projects/platano.png",
     paper: "#cfd8c7",
     snapshots: [{ src: "/platano.png", caption: "Platform landing page" }],
   },
@@ -109,12 +113,12 @@ function ProjectPreview({ project }: { project: Project }) {
         </figure>
       ) : (
         <div className={styles.brief} style={{ backgroundColor: project.paper }}>
-          <span className={styles.meta}>Project overview</span>
-          <p className={instrumentSerif.className}>Finding medicine nearby.</p>
+          <Image src={project.art} width={360} height={192} alt="" />
+          <p>Finding medicine nearby.</p>
         </div>
       )}
       <div className={styles.details}>
-        <h3 className={instrumentSerif.className}>{project.title}</h3>
+        <h3>{project.title}</h3>
         <p>{project.description}</p>
         <ul aria-label="Technologies">
           {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
@@ -131,7 +135,7 @@ export default function ProjectsSection() {
     <section id="projects" aria-labelledby="projects-title" className={styles.section}>
       <div className={styles.inner}>
         <header className={styles.header}>
-          <h2 id="projects-title" className={instrumentSerif.className}>Selected projects<span>.</span></h2>
+          <h2 id="projects-title">Selected projects</h2>
           <span className={styles.meta}>2025 — 2026</span>
         </header>
         <div className={styles.gallery} style={{ "--projects": projects.length } as React.CSSProperties}>
@@ -152,7 +156,7 @@ export default function ProjectsSection() {
                 }}
                 onClick={() => setSelected(index)}
               >
-                <span className={styles.projectNumber}>{String(index + 1).padStart(2, "0")}</span>
+                <Image className={styles.thumbnail} src={project.art} alt="" width={94} height={50} />
                 <span>
                   <span className={styles.meta}>{project.category}</span>
                   <span className={styles.name}>{project.name}</span>

@@ -1,46 +1,27 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Bitcount_Prop_Single } from "next/font/google";
-import { instrumentSerif } from "@/lib/fonts";
+import "@fontsource/jersey-10/latin-400.css";
+import "@fontsource/ibm-plex-mono/latin-500.css";
+import "@fontsource-variable/space-grotesk";
 import "./globals.css";
 import NavBar from "@/components/NavBar";
 import { Providers } from "@/components/providers";
-import AmbientBackground from "@/components/ui/AmbientBackground";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const bitcount = Bitcount_Prop_Single({
-  subsets: ["latin"],
-  variable: "--font-bitcount",
-});
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://alen-sony-portfolio.vercel.app"),
   title: "Alen Sony | Full-Stack Developer",
-  description: "Portfolio of Alen Sony, Full-Stack Developer",
+  description: "Explore Alen Sony’s software projects, from real-time reservations to local AI and multi-agent applications.",
+  icons: { icon: "/cat.svg" },
+  openGraph: { images: ["/lakeside.png"] },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${bitcount.variable} ${instrumentSerif.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col font-sans text-foreground">
+    <html lang="en" suppressHydrationWarning>
+      <body>
         <Providers>
-          <AmbientBackground />
+          <a className="skip" href="#projects">Skip to projects</a>
           <NavBar />
-          <main className="relative z-10 flex-1 w-full">{children}</main>
+          <main>{children}</main>
         </Providers>
       </body>
     </html>

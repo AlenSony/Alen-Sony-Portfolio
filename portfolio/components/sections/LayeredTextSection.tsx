@@ -1,33 +1,25 @@
-"use client";
-
-import { LayeredText } from "@/components/ui/layered-text";
+import Image from "next/image";
 
 export default function LayeredTextSection() {
   return (
-    <section
-      id="manifesto"
-      className="relative flex min-h-[62dvh] items-center justify-center overflow-hidden border-y border-white/5 bg-[#0a0a0b] px-6 py-14 sm:min-h-[68dvh] sm:py-16"
-    >
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(720px_360px_at_50%_30%,rgba(255,255,255,0.045),transparent_70%)]" />
-      <div className="pointer-events-none absolute inset-0 opacity-[0.025] grid-lines" />
-      <div className="relative w-full max-w-[1320px]">
-        <p className="eyebrow text-center">Manifesto — hover to reveal</p>
-        <div className="mt-6">
-          <LayeredText
-            lines={[
-              { top: "\u00A0", bottom: "CREATIVE" },
-              { top: "CREATIVE", bottom: "SOLUTIONS" },
-              { top: "SOLUTIONS", bottom: "THROUGH" },
-              { top: "THROUGH", bottom: "MODERN" },
-              { top: "MODERN", bottom: "TECHNOLOGY" },
-              { top: "TECHNOLOGY", bottom: "\u00A0" },
-            ]}
-            fontSize="clamp(44px, 9vw, 88px)"
-            fontSizeMd="clamp(28px, 8vw, 52px)"
-            lineHeight={72}
-            lineHeightMd={46}
-            className="text-[#f5f3ef]"
-          />
+    <section id="manifesto" className="chapter">
+      <div className="wrap split">
+        <details className="portrait">
+          <summary>
+            <Image src="/background.jpeg" alt="Alen Sony" fill sizes="(max-width: 760px) 80vw, 380px" />
+            <span className="portrait-toggle">Manifesto</span>
+          </summary>
+          <div className="motto">
+            <span>Creative solutions</span>
+            <span>through modern</span>
+            <span>technology.</span>
+          </div>
+        </details>
+        <div>
+          <h2>About me</h2>
+          <p>I’m Alen, a full-stack developer and computer science student in Kerala. I like figuring out what happens when two passengers choose the same seat or network packets arrive out of order.</p>
+          <p>I also build tools that run locally. One uses computer vision to blur my desktop when a phone comes into view.</p>
+          <a className="label" href="https://github.com/AlenSony/Privacy-Shield">Explore Vision Guard ↗</a>
         </div>
       </div>
     </section>
